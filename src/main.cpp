@@ -56,8 +56,8 @@ void setup() {
     auto cfg = M5.config();
     M5Cardputer.begin(cfg, true);
 
-    // Rotation 0 = 135x240 Portrait (90 degrees from standard landscape)
-    M5Cardputer.Display.setRotation(0);
+    // Rotation 2 = 135x240 Portrait flipped 180 degrees from Rotation 0
+    M5Cardputer.Display.setRotation(2);
     M5Cardputer.Display.setBrightness(180);
 
     canvas.createSprite(SCREEN_W, SCREEN_H);
