@@ -221,8 +221,10 @@ void updateGame(bool left, bool right) {
 
 // ---------- Arduino ----------
 void setup() {
+  Serial.begin(115200);
   auto cfg = M5.config();
   M5Cardputer.begin(cfg, true);
+  Serial.printf("FALL boot, reset reason %d, free heap %u\n", (int)esp_reset_reason(), ESP.getFreeHeap());
   M5Cardputer.Display.setRotation(PORTRAIT_ROTATION);
   M5Cardputer.Display.fillScreen(TFT_BLACK);
 
@@ -236,7 +238,12 @@ void setup() {
   C_DIM      = M5Cardputer.Display.color565(170, 140, 110);
 
   canvas.setColorDepth(16);
-  canvas.createSprite(SCR_W, PLAY_H);
+  if (!canvas.createSprite(SCR_W, PLAY_H)) {
+    M5Cardputer.Display.setTextColor(TFT_RED);
+    M5Cardputer.Display.drawString("SPRITE FAIL", 4, 100);
+    Serial.println("createSprite failed");
+    while (true) delay(1000);
+  }
 
   prefs.begin("fallgame", false);
   highScore = prefs.getUInt("hi", 0);
